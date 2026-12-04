@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-mVNPGdLRXfi70jiiml1iLF4E6snmo33ufoXCbhGldog='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
+<title>Agentes políticos: correção e remoção de dados · Memória Popular</title>
+<meta name="description" content="Como agentes políticos podem pedir a correção ou a remoção de dados públicos exibidos no aplicativo Memória Popular, quais dados são exibidos e de quais fontes oficiais eles vêm.">
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#f8fafc;--card:#ffffff;--soft:#f1f5f9;--border:#e2e8f0;--border-soft:#f1f5f9;
+  --text:#334155;--strong:#0f172a;--title:#020617;--muted:#64748b;
+  --primary:#0a6cff;--link:#0851bf;--on-primary:#ffffff;--selected:#e5efff;
+  --pend-bg:#fff4d6;--pend-fg:#6b4500;--pend-line:#d99a00;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --page:#020617;--card:#0f172a;--soft:#1e293b;--border:#1e293b;--border-soft:#1e293b;
+    --text:#cbd5e1;--strong:#f1f5f9;--title:#ffffff;--muted:#94a3b8;
+    --link:#7cb2ff;--selected:#0f2a55;
+    --pend-bg:#3a2a00;--pend-fg:#ffd27a;--pend-line:#8a6400;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--page);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+svg{display:block}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:10;padding:.75rem 1rem;background:var(--primary);color:var(--on-primary);font-weight:700;border-radius:.75rem;text-decoration:none}
+.skip:focus{top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Página: cartão central, como na página de referência */
+.page{min-height:100vh;padding:2.5rem 1rem}
+@media (min-width:40rem){.page{padding-inline:1.5rem}}
+@media (min-width:64rem){.page{padding-block:4rem}}
+.doc{max-width:56rem;margin:0 auto;padding:1.5rem;background:var(--card);border:1px solid var(--border);border-radius:1.5rem;box-shadow:0 1px 2px rgb(15 23 42 / 6%)}
+@media (min-width:40rem){.doc{padding:2.5rem}}
+@media (min-width:64rem){.doc{padding:3.5rem}}
+
+/* Cabeçalho */
+.doc-header{padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.brand{display:inline-flex;align-items:center;gap:.625rem;color:var(--strong);text-decoration:none;font-weight:800;font-size:1.125rem;letter-spacing:-.01em;line-height:1.2}
+.brand svg{width:2rem;height:auto;color:var(--primary);flex:none}
+.eyebrow{margin:2rem 0 0;font-size:.875rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--link)}
+h1{margin:.75rem 0 0;color:var(--title);font-size:clamp(1.875rem,1.5rem + 1.6vw,2.25rem);line-height:1.15;font-weight:800;letter-spacing:-.025em}
+.updated{margin:1rem 0 0;color:var(--muted);font-size:.875rem;line-height:1.5}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0;padding:0}
+.meta div{display:inline-flex;gap:.375rem;align-items:baseline;padding:.25rem .75rem;border:1px solid var(--border);border-radius:999px;background:var(--soft);font-size:.8125rem;line-height:1.5}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;color:var(--strong);font-weight:600;font-variant-numeric:tabular-nums}
+.doc-switch{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.doc-switch a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1rem;border:1px solid var(--border);border-radius:999px;color:var(--strong);font-weight:600;font-size:.9375rem;text-decoration:none}
+.doc-switch a:hover{border-color:var(--primary);color:var(--link)}
+.doc-switch a[aria-current="page"]{background:var(--selected);border-color:var(--primary);color:var(--link)}
+.prev{margin:1rem 0 0;color:var(--muted);font-size:.875rem}
+
+/* Sumário (sem script: details/summary) */
+.toc{margin:2rem 0 0;border:1px solid var(--border);border-radius:1rem;background:var(--soft)}
+.toc summary{cursor:pointer;min-height:2.75rem;padding:.625rem 1.125rem;color:var(--strong);font-weight:700;font-size:.9375rem}
+.toc ul{margin:0;padding:0 1.125rem 1rem 2.25rem;font-size:.9375rem;line-height:1.5}
+.toc li{margin:.375rem 0}
+.toc ul ul{padding:.25rem 0 0 1rem;font-size:.875rem}
+@media (min-width:48rem){.toc > ul{columns:2;column-gap:2rem}.toc li{break-inside:avoid}}
+
+/* Texto */
+.content{margin-top:2.5rem}
+.content > :first-child{margin-top:0}
+.content p,.content ul,.content ol{margin:1rem 0 0}
+.content ul{list-style:disc;padding-left:1.5rem}
+.content ol{padding-left:1.5rem}
+.content li{margin:.5rem 0 0}
+.content strong{color:var(--strong);font-weight:700}
+.content h2{margin:2.5rem 0 0;padding-bottom:.5rem;border-bottom:1px solid var(--border-soft);color:var(--title);font-size:1.25rem;line-height:1.6;font-weight:800;scroll-margin-top:1rem}
+.content h3{margin:1.75rem 0 0;color:var(--strong);font-size:1.0625rem;line-height:1.5;font-weight:700;scroll-margin-top:1rem}
+.content hr{margin:2.5rem 0 0;border:0;border-top:1px solid var(--border)}
+.lead{color:var(--strong)}
+
+/* Tabelas */
+.table-wrap{margin:1.25rem 0 0;overflow-x:auto;border:1px solid var(--border);border-radius:.75rem}
+.content table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.55}
+.content th{padding:.75rem 1rem;background:var(--soft);border-bottom:1px solid var(--border);color:var(--muted);text-align:left;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.content td{padding:.875rem 1rem;border-top:1px solid var(--border);vertical-align:top;text-align:left}
+.content tbody tr:first-child td{border-top:0}
+.content td:first-child{color:var(--strong);font-weight:600;min-width:8rem}
+@media screen and (max-width:39.99rem){
+  .content table,.content tbody,.content tr,.content td{display:block;width:100%}
+  .content thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .content tr{padding:.75rem 1rem;border-top:1px solid var(--border)}
+  .content tbody tr:first-child{border-top:0}
+  .content td{padding:.25rem 0;border:0;min-width:0}
+  .content td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .content td:first-child::before{display:none}
+}
+
+/* Índice do site */
+.cards{display:grid;gap:1rem;margin:1.5rem 0 0;padding:0;list-style:none}
+@media (min-width:40rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dado da empresa ainda não informado */
+.pendente{padding:.05em .4em;background:var(--pend-bg);color:var(--pend-fg);border:1px dashed var(--pend-line);border-radius:.375rem;font-weight:600;font-size:.92em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ph,.tbc{background:var(--pend-bg);color:var(--pend-fg);outline:2px dashed var(--pend-line)}
+
+/* Rodapé do cartão */
+.doc-footer{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.875rem;line-height:1.6}
+.doc-footer p{margin:.5rem 0 0}
+.doc-footer .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0}
+.doc-footer .links a{font-weight:700;text-decoration:none}
+.doc-footer .links a:hover{text-decoration:underline}
+.doc-footer strong{color:var(--strong)}
+
+/* Impressão */
+@media print{
+  :root{--page:#fff;--card:#fff;--soft:#fff;--border:#999;--border-soft:#999;--text:#000;--strong:#000;--title:#000;--muted:#333;--link:#000;--pend-bg:#fff;--pend-fg:#000}
+  @page{margin:18mm 16mm}
+  body{font-size:11pt;line-height:1.5}
+  .page{padding:0}
+  .doc{max-width:none;padding:0;border:0;box-shadow:none}
+  .skip,.toc,.doc-switch{display:none!important}
+  .content h2,.content h3{break-after:avoid}
+  .content tr,.content li{break-inside:avoid}
+  .table-wrap{overflow:visible;border:0}
+  .content th,.content td{border:1px solid #999}
+  .content a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="page">
+<main id="conteudo" class="doc" tabindex="-1">
+<header class="doc-header">
+<a class="brand" href="./"><svg viewBox="0 0 193 138" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="18" y="72" width="22" height="48" rx="2"/><rect x="51" y="36" width="22" height="84" rx="2"/><rect x="86" y="0" width="21" height="120" rx="2"/><rect x="120" y="36" width="22" height="84" rx="2"/><rect x="153" y="72" width="22" height="48" rx="2"/><rect x="0" y="126" width="193" height="12" rx="2"/></g></svg><span>Memória Popular<span class="sr-only"> — todos os documentos legais</span></span></a>
+<p class="eyebrow">Dados públicos de agentes políticos</p>
+<h1>Agentes políticos: correção e remoção de dados</h1>
+<p class="updated">Última atualização: 17 de novembro de 2026</p>
+</header>
+<div class="content">
+<p><span class="lead">O aplicativo <strong>Memória Popular</strong>, oferecido por <strong>JSALAB INOVACAO E CONSULTORIA LTDA</strong>, mostra dados públicos de políticos eleitos, obtidos de fontes oficiais, para promover a transparência e o controle social. Esta página explica, para o próprio agente político e para quem age em nome dele, quais dados são exibidos e como pedir a correção ou a remoção. Os detalhes estão na seção 13 da <a href="politica-de-privacidade">Política de Privacidade</a>.</span></p>
+<h2 id="quais-dados-exibimos">1. Quais dados exibimos</h2>
+<ul>
+<li>nome de urna, nome completo e foto de divulgação da candidatura;</li>
+<li>cargo, estado e, para prefeitos e vereadores, município; ano, turno e resultado da eleição; número de votos; situação do mandato;</li>
+<li>sigla e nome do partido pelo qual a pessoa foi eleita e número da candidatura;</li>
+<li>valor total dos bens declarados ao TSE na candidatura, ou a informação de que não houve registro de bens;</li>
+<li>redes sociais e plano de governo declarados ao TSE;</li>
+<li>contato do gabinete (e-mail, telefone, endereço e página), somente quando confirmado em fonte institucional, com a origem e a data da consulta.</li>
+</ul>
+<p>Não exibimos CPF, título de eleitor, data de nascimento, endereço residencial nem contatos que não tenham sido confirmados em fonte institucional. O app tem dados dos estados listados em <strong>Sobre os dados</strong>, no próprio app, e mostra apenas candidatos eleitos.</p>
+<h2 id="de-onde-vem-os-dados">2. De onde vêm os dados</h2>
+<p>Fonte dos dados: candidaturas e bens declarados, TSE (DivulgaCandContas e Dados Abertos); parlamentares, Câmara dos Deputados e Senado Federal. Os contatos de gabinete vêm de páginas oficiais de casas legislativas e de outros órgãos públicos, indicadas no app junto de cada contato. Podem estar desatualizados; confira sempre na fonte oficial.</p>
+<ul>
+<li>TSE: <a href="https://divulgacandcontas.tse.jus.br">divulgacandcontas.tse.jus.br</a> e <a href="https://dadosabertos.tse.jus.br">dadosabertos.tse.jus.br</a></li>
+<li>Câmara dos Deputados: <a href="https://dadosabertos.camara.leg.br">dadosabertos.camara.leg.br</a></li>
+<li>Senado Federal: <a href="https://www12.senado.leg.br/dados-abertos">www12.senado.leg.br/dados-abertos</a></li>
+</ul>
+<p>O Memória Popular é um projeto independente, sem vínculo, afiliação, endosso ou representação do TSE, da Câmara, do Senado, de governo ou de partido político. Não é canal oficial da Justiça Eleitoral.</p>
+<h2 id="o-que-voce-pode-pedir">3. O que você pode pedir</h2>
+<ul>
+<li><strong>Correção</strong> de dado incompleto, inexato ou desatualizado.</li>
+<li><strong>Remoção de um contato</strong> (e-mail, telefone ou endereço) que não seja do gabinete ou que não deva ser divulgado. O contato contestado deixa de ser exibido logo que o pedido é recebido, enquanto o analisamos, sem apagar o resto do registro.</li>
+<li><strong>Remoção da foto.</strong> O app passa a mostrar as iniciais do nome.</li>
+<li><strong>Oposição ao tratamento ou remoção do registro inteiro.</strong> Avaliamos o pedido considerando o interesse público na informação e respondemos com a decisão e o motivo.</li>
+<li>Os demais direitos do art. 18 da LGPD.</li>
+</ul>
+<h2 id="como-pedir">4. Como pedir</h2>
+<ul>
+<li><strong>Para:</strong> <a href="mailto:contato@memoriapopular.com.br">contato@memoriapopular.com.br</a> (nosso canal de privacidade e dados pessoais).</li>
+<li><strong>Assunto:</strong> “Corrigir uma informação”, o mesmo usado pelo botão <strong>Corrigir uma informação</strong> na página do político no app. Use esse assunto também para pedir a remoção de um contato, da foto ou do registro inteiro: o canal é um só.</li>
+<li><strong>No texto:</strong> identifique o político (nome de urna, cargo, estado e, se for o caso, município), diga qual é o dado em questão e qual é o pedido (correção, remoção de contato, remoção da foto, oposição ou remoção do registro). O e-mail aberto pelo app vem sem nenhum dado preenchido, por isso essas informações precisam ser escritas no corpo da mensagem.</li>
+<li><strong>Comprovação:</strong> para proteger o titular de pedidos falsos, pedimos comprovação de identidade ou de vínculo com o mandato, por exemplo uma mensagem enviada do e-mail institucional do gabinete. Quem age em nome do agente político deve indicar a autorização.</li>
+</ul>
+<p>Respondemos em até <strong>15 dias</strong> e registramos o atendimento só com o mínimo necessário.</p>
+<h2 id="o-que-acontece-depois">5. O que acontece depois</h2>
+<ul>
+<li><strong>Correção:</strong> feita na nossa base e mantida nas atualizações seguintes. Quando o erro estiver na fonte oficial, recomendamos pedir a correção também ao órgão responsável.</li>
+<li><strong>Remoção aceita:</strong> o identificador oficial da candidatura entra numa <strong>lista de supressões</strong>. O registro deixa de ser exibido, não volta nas atualizações seguintes e sai das listas de políticos de interesse em que estava. A lista de supressões guarda só o identificador, o motivo e a data, e não pode ser acessada pelo app.</li>
+<li><strong>Quem registrou interesse em você:</strong> não informamos a ninguém quem registrou interesse em um político.</li>
+</ul>
+<p>Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em <a href="https://www.gov.br/anpd/pt-br">www.gov.br/anpd</a>.</p>
+<p>Veja também a <a href="politica-de-privacidade">Política de Privacidade</a> e os <a href="termos-de-uso">Termos de Uso</a>.</p>
+</div>
+<footer class="doc-footer">
+<p class="links">
+</p>
+<p>Controladora: <strong>JSALAB INOVACAO E CONSULTORIA LTDA</strong> · CNPJ: 67.223.736/0001-08 · Sede: Av. Paulista, 1636, Conj. 5, Pavimento 11, Condomínio Paulista Corporate, Bela Vista, São Paulo/SP, CEP 01310-200</p>
+<p>Contato: <a href="mailto:contato@memoriapopular.com.br">contato@memoriapopular.com.br</a> · Privacidade e dados pessoais: <a href="mailto:contato@memoriapopular.com.br">contato@memoriapopular.com.br</a> · Encarregado pelo tratamento de dados (DPO): Jefferson, <a href="mailto:contato@memoriapopular.com.br">contato@memoriapopular.com.br</a></p>
+</footer>
+</main>
+</div>
+</body>
+</html>
